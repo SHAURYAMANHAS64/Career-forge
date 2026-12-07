@@ -1,0 +1,33 @@
+
+# Dependencies
+**/node_modules/
+node_modules/
+
+# Environment variables
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Build files
+**/dist/
+**/build/
+.next/
+out/
+
+# Logs
+*.log
+logs/
+
+# Cache
+.cache/
+.vite/
+coverage/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
