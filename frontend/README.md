@@ -1,16 +1,37 @@
-# React + Vite
+# CareerForge AI - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The frontend is a React 19 and Vite application with React Router, Axios,
+Tailwind CSS, and Sass.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```powershell
+npm install
+npm run dev
+```
 
-## React Compiler
+Vite normally serves the application at `http://localhost:5173`. The frontend
+expects the Express API at `http://localhost:3000` and sends cookie credentials
+with Axios requests.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Main routes
 
-## Expanding the ESLint configuration
+- `/` - landing page
+- `/login` - login
+- `/register` - registration
+- `/home` - protected interview plan dashboard
+- `/interview/:interviewId` - protected interview report
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Validation
+
+```powershell
+npm run build
+npm run lint
+```
+
+The production build succeeds. ESLint currently reports existing unused imports,
+hook dependency, and Fast Refresh warnings/errors. Sass also emits deprecation
+warnings for legacy `darken()` and `lighten()` functions.
+
+See [PROJECT_DOCUMENTATION.md](../docs/PROJECT_DOCUMENTATION.md) for the complete
+project guide.
