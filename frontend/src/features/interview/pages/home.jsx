@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react'
 import "../style/home.scss"
 import { useInterview } from '../hooks/useInterview.js'
+import Loader from "../components/Loader";
 import { useNavigate } from 'react-router'
 
 const Home = () => {
@@ -23,7 +24,8 @@ const Home = () => {
     if (loading) {
         return (
             <main className='loading-screen'>
-                <h1>Generating your interview plan...</h1>
+                <Loader />
+                <p>Generating your interview plan...</p>
             </main>
         )
     }
