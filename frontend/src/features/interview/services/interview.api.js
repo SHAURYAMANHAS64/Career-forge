@@ -5,7 +5,7 @@ const api = axios.create({
     baseURL: import.meta.env.VITE_API_URL || "http://localhost:3000",
     withCredentials: true,
 });
-
+console.log("API BASE URL:", api.defaults.baseURL);
 /**
  * Generate interview report
  */
