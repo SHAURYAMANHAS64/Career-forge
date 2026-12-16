@@ -6,7 +6,8 @@ import { useNavigate } from 'react-router'
 
 const Home = () => {
 
-    const { loading, error, generateReport, reports } = useInterview()
+    const { error, generateReport, reports } = useInterview()
+    const [ generating, setGenerating ] = useState(false)
     const [ jobDescription, setJobDescription ] = useState("")
     const [ selfDescription, setSelfDescription ] = useState("")
     const resumeInputRef = useRef()
@@ -15,13 +16,18 @@ const Home = () => {
 
     const handleGenerateReport = async () => {
         const resumeFile = resumeInputRef.current.files[ 0 ]
-        const data = await generateReport({ jobDescription, selfDescription, resumeFile })
-        if (data?._id) {
-            navigate(`/interview/${data._id}`)
+        setGenerating(true)
+        try {
+            const data = await generateReport({ jobDescription, selfDescription, resumeFile })
+            if (data?._id) {
+                navigate(`/interview/${data._id}`)
+            }
+        } finally {
+            setGenerating(false)
         }
     }
 
-    if (loading) {
+    if (generating) {
         return (
             <main className='loading-screen'>
                 <Loader />
