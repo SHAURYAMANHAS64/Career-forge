@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import '../style/interview.scss'
 import { useInterview } from '../hooks/useInterview.js'
-
+import Loader from "../components/Loader";
 import { useNavigate, useParams } from 'react-router'
 
 
@@ -71,13 +71,14 @@ const Interview = () => {
 
 
 
-    if (loading || !report) {
-        return (
-            <main className='loading-screen'>
-                <h1>Loading your interview plan...</h1>
-            </main>
-        )
-    }
+   if (loading || !report) {
+    return (
+        <main className="loading-screen">
+            <Loader />
+            <p>Loading your interview plan...</p>
+        </main>
+    );
+}
 
     const scoreColor =
         report.matchScore >= 80 ? 'score--high' :

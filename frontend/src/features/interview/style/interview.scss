@@ -507,3 +507,13 @@ $severity-low: #3fb950;
         border-color: rgba($severity-low, 0.25);
     }
 }
+.loading-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    background: #090909;
+    color: white;
+}
