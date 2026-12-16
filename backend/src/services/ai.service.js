@@ -114,7 +114,7 @@ ${jobDescription}
         contents: prompt,
         config: {
             responseMimeType: "application/json",
-            responseSchema,
+            responseSchema : zodToJsonSchema(interviewReportSchema),
         }
     });
 
