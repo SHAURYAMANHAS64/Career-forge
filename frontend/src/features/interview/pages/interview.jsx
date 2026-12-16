@@ -60,7 +60,7 @@ const RoadMapDay = ({ day }) => (
 // ── Main Component ────────────────────────────────────────────────────────────
 const Interview = () => {
     const [ activeNav, setActiveNav ] = useState('technical')
-    const { report, getReportById, loading, getResumePdf } = useInterview()
+    const { report, getReportById, loading, downloading, getResumePdf } = useInterview()
     const { interviewId } = useParams()
 
     useEffect(() => {
@@ -71,11 +71,11 @@ const Interview = () => {
 
 
 
-   if (loading || !report) {
+   if (loading || !report || downloading) {
     return (
         <main className="loading-screen">
             <Loader />
-            <p>Loading your interview plan...</p>
+            <p>{downloading ? 'Downloading your resume...' : 'Loading your interview plan...'}</p>
         </main>
     );
 }

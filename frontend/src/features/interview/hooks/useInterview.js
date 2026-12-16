@@ -1,5 +1,5 @@
 import { getAllInterviewReports, generateInterviewReport, getInterviewReportById, generateResumePdf } from "../services/interview.api"
-import { useContext, useEffect } from "react"
+import { useContext, useEffect, useState } from "react"
 import { InterviewContext } from "../interview.context"
 import { useParams } from "react-router"
 
@@ -8,6 +8,7 @@ export const useInterview = () => {
 
     const context = useContext(InterviewContext)
     const { interviewId } = useParams()
+    const [ downloading, setDownloading ] = useState(false)
 
     if (!context) {
         throw new Error("useInterview must be used within an InterviewProvider")
@@ -64,7 +65,7 @@ export const useInterview = () => {
     }
 
     const getResumePdf = async (interviewReportId) => {
-        setLoading(true)
+        setDownloading(true)
         let response = null
         try {
             response = await generateResumePdf({ interviewReportId })
@@ -79,7 +80,7 @@ export const useInterview = () => {
             console.error("Failed to download resume:", error)
             setError(error.response?.data?.message || error.message || "Failed to download resume.")
         } finally {
-            setLoading(false)
+            setDownloading(false)
         }
     }
 
@@ -91,6 +92,6 @@ export const useInterview = () => {
         }
     }, [ interviewId ])
 
-    return { loading, error, report, reports, generateReport, getReportById, getReports, getResumePdf }
+    return { loading, downloading, error, report, reports, generateReport, getReportById, getReports, getResumePdf }
 
 }
